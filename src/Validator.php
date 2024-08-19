@@ -16,9 +16,11 @@ class Validator
         'email' => Rules\EmailRule::class,
         'url' => Rules\UrlRule::class,
         'phone' => Rules\PhoneNumberRule::class,
+        'svphone' => Rules\CustomRules\SvPhoneNumberRule::class,
         'confirmed' => Rules\ConfirmedRule::class,
         'decimal' => Rules\DecimalPlacesRule::class,
         'greaterThanZero' => Rules\GreaterThanZeroRule::class,
+        'nullable' => Rules\NullableRule::class,
     ];
     public static function validate(array $data = [], array $rules = [], ?array $messages = [])
     {
