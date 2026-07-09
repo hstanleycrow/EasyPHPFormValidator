@@ -13,7 +13,7 @@ class EmailRuleTest extends TestCase
     {
         $rule = new EmailRule();
 
-        $this->assertTrue($rule->passes('hstanleycrow@gmail.com'));
+        $this->assertTrue($rule->passes('jeloumyfriend@gmail.com'));
     }
 
     public function testFailsWithInvalidEmailOrNonString(): void
