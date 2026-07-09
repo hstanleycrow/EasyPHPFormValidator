@@ -1,21 +1,21 @@
 <?php
 
-namespace hstanleycrow\FormValidator\Rules;
+declare(strict_types=1);
 
-use hstanleycrow\FormValidator\Rules\RuleInterface;
+namespace hstanleycrow\EasyPHPFormValidator\Rules;
 
 class FileExtensionRule implements RuleInterface
 {
-    protected $allowedExtensions;
+    protected array $allowedExtensions;
 
-    public function __construct($allowedExtensions)
+    public function __construct(string $allowedExtensions)
     {
-        $this->allowedExtensions = $allowedExtensions;
+        $this->allowedExtensions = explode(',', $allowedExtensions);
     }
 
-    public function passes($value): bool
+    public function passes(mixed $value, array $data = []): bool
     {
-        if (!is_string($value) || empty($value)) {
+        if (!is_string($value) || $value === '') {
             return false;
         }
 
@@ -23,7 +23,7 @@ class FileExtensionRule implements RuleInterface
         return in_array($extension, $this->allowedExtensions);
     }
 
-    public function message($attribute): string
+    public function message(string $attribute): string
     {
         $allowedExtensionsStr = implode(', ', $this->allowedExtensions);
         return "$attribute must have one of the following extensions: $allowedExtensionsStr.";

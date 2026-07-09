@@ -1,25 +1,24 @@
 <?php
 
-namespace hstanleycrow\FormValidator\Rules;
+declare(strict_types=1);
 
-use hstanleycrow\FormValidator\Rules\RuleInterface;
+namespace hstanleycrow\EasyPHPFormValidator\Rules;
 
 class ConfirmedRule implements RuleInterface
 {
-    protected $confirmationField;
+    protected string $confirmationField;
 
-    public function __construct($fieldToConfirm)
+    public function __construct(string $fieldToConfirm)
     {
         $this->confirmationField = $fieldToConfirm . '_confirmation';
     }
 
-    public function passes($value): bool
+    public function passes(mixed $value, array $data = []): bool
     {
-        $confirmationValue = isset($_POST[$this->confirmationField]) ? $_POST[$this->confirmationField] : null;
-        return $value === $confirmationValue;
+        return $value === ($data[$this->confirmationField] ?? null);
     }
 
-    public function message($attribute): string
+    public function message(string $attribute): string
     {
         $confirmationAttribute = str_replace('_confirmation', '', $this->confirmationField);
         return "$attribute must match $confirmationAttribute.";

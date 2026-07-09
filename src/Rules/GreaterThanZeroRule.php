@@ -1,17 +1,17 @@
 <?php
 
-namespace hstanleycrow\FormValidator\Rules;
+declare(strict_types=1);
 
-use hstanleycrow\FormValidator\Rules\RuleInterface;
+namespace hstanleycrow\EasyPHPFormValidator\Rules;
 
 class GreaterThanZeroRule implements RuleInterface
 {
-    public function passes($value): bool
+    public function passes(mixed $value, array $data = []): bool
     {
-        return $value > 0;
+        return is_numeric($value) && $value > 0;
     }
 
-    public function message($attribute): string
+    public function message(string $attribute): string
     {
         return "$attribute must be greater than zero.";
     }

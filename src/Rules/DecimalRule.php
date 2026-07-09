@@ -1,17 +1,17 @@
 <?php
 
-namespace hstanleycrow\FormValidator\Rules;
+declare(strict_types=1);
 
-use hstanleycrow\FormValidator\Rules\RuleInterface;
+namespace hstanleycrow\EasyPHPFormValidator\Rules;
 
 class DecimalRule implements RuleInterface
 {
-    public function passes($value): bool
+    public function passes(mixed $value, array $data = []): bool
     {
-        return is_numeric($value) && floor($value) != $value;
+        return is_numeric($value) && floor((float) $value) != $value;
     }
 
-    public function message($attribute): string
+    public function message(string $attribute): string
     {
         return "$attribute must be a decimal number.";
     }

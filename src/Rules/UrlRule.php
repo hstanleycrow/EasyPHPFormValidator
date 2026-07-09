@@ -1,63 +1,52 @@
 <?php
 
-namespace hstanleycrow\FormValidator\Rules;
+declare(strict_types=1);
 
-use hstanleycrow\FormValidator\Rules\RuleInterface;
+namespace hstanleycrow\EasyPHPFormValidator\Rules;
 
 class UrlRule implements RuleInterface
 {
-    protected $message = ":attribute must be a valid URL.";
-    public function passes($value): bool
+    protected string $errorMessage = ':attribute must be a valid URL.';
+
+    public function passes(mixed $value, array $data = []): bool
     {
-        return $this->validateURL($value);
-        //return filter_var($value, FILTER_VALIDATE_URL);
+        return is_string($value) && $this->validateUrl($value);
     }
 
-    public function message($attribute): string
+    public function message(string $attribute): string
     {
-        return str_replace(":attribute", $attribute, $this->message);
-        //return "{{$attribute}} must be a valid URL.";
+        return str_replace(':attribute', $attribute, $this->errorMessage);
     }
-    private function validateURL($url): bool
+
+    private function validateUrl(string $url): bool
     {
-        // Eliminamos todos los caracteres ilegales de la URL.
         $url = filter_var($url, FILTER_SANITIZE_URL);
 
-        // Comprobamos que la URL tenga un esquema válido.
         $scheme = parse_url($url, PHP_URL_SCHEME);
-        if (!in_array($scheme, ['http', 'https'])) {
+        if (!in_array($scheme, ['http', 'https'], true)) {
             return false;
         }
 
-        // Comprobamos que la URL tenga un host válido.
         $host = parse_url($url, PHP_URL_HOST);
-        if (!preg_match('/^[a-z0-9\-\.]+$/i', $host)) {
+        if ($host === null || $host === false || !preg_match('/^[a-z0-9\-.]+$/i', $host)) {
             return false;
         }
 
-        // Comprobamos que la URL tenga un puerto válido, si es que tiene uno.
         $port = parse_url($url, PHP_URL_PORT);
-        if ($port !== null) {
-            if (!preg_match('/^[0-9]+$/', $port)) {
-                return false;
-            }
-        }
-
-        // Comprobamos que la URL tenga un path válido.
-        $path = parse_url($url, PHP_URL_PATH);
-        if (!preg_match('/^[a-z0-9\-\.\/\?]+$/i', $path)) {
+        if ($port !== null && !preg_match('/^[0-9]+$/', (string) $port)) {
             return false;
         }
 
-        // Comprobamos que la URL tenga una query string válida, si es que tiene una.
-        $query = parse_url($url, PHP_URL_QUERY);
-        if ($query !== null) {
-            if (!preg_match('/^[a-z0-9\-\.\?\&]+$/i', $query)) {
-                return false;
-            }
+        $path = parse_url($url, PHP_URL_PATH);
+        if ($path !== null && $path !== '' && !preg_match('/^[a-z0-9\-.\/?]+$/i', $path)) {
+            return false;
         }
 
-        // Devolvemos true si la URL es válida.
+        $query = parse_url($url, PHP_URL_QUERY);
+        if ($query !== null && !preg_match('/^[a-z0-9\-.?&]+$/i', $query)) {
+            return false;
+        }
+
         return true;
     }
 }

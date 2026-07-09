@@ -1,28 +1,35 @@
 <?php
 
-namespace hstanleycrow\FormValidator\Rules;
+declare(strict_types=1);
 
-use hstanleycrow\FormValidator\Rules\RuleInterface;
+namespace hstanleycrow\EasyPHPFormValidator\Rules;
+
 use DateTime;
+use Exception;
 
 class AfterOrEqualDateRule implements RuleInterface
 {
-    protected $dateToCompare;
+    protected string $dateToCompare;
 
-    public function __construct($dateToCompare)
+    public function __construct(string $dateToCompare)
     {
         $this->dateToCompare = $dateToCompare;
     }
 
-    public function passes($value): bool
+    public function passes(mixed $value, array $data = []): bool
     {
-        $valueDate = new DateTime($value);
-        $compareDate = new DateTime($this->dateToCompare);
+        if (!is_string($value)) {
+            return false;
+        }
 
-        return $valueDate >= $compareDate;
+        try {
+            return new DateTime($value) >= new DateTime($this->dateToCompare);
+        } catch (Exception) {
+            return false;
+        }
     }
 
-    public function message($attribute): string
+    public function message(string $attribute): string
     {
         return "$attribute must be a date equal to or after {$this->dateToCompare}.";
     }
