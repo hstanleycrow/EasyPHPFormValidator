@@ -65,7 +65,7 @@ use hstanleycrow\EasyPHPFormValidator\ValidationException;
 // esta librería nunca lee superglobales por sí misma.
 $data = [
     'name' => 'Harold',
-    'email' => 'hstanleycrow@gmail.com',
+    'email' => 'jeloumyfriend@gmail.com',
     'age' => '46',
     'password' => 'secret123',
     'password_confirmation' => 'secret123',
