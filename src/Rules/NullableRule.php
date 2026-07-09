@@ -1,20 +1,18 @@
 <?php
 
-namespace hstanleycrow\FormValidator\Rules;
+declare(strict_types=1);
 
-use hstanleycrow\FormValidator\Rules\RuleInterface;
+namespace hstanleycrow\EasyPHPFormValidator\Rules;
 
 class NullableRule implements RuleInterface
 {
-    public function passes($value): bool
+    public function passes(mixed $value, array $data = []): bool
     {
-        // Siempre retorna true porque el valor puede ser nulo o vacío.
         return true;
     }
 
-    public function message($attribute): string
+    public function message(string $attribute): string
     {
-        // No se necesita un mensaje de error porque esta regla permite el valor nulo.
         return '';
     }
 }

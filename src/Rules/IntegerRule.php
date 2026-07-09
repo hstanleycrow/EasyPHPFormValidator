@@ -1,16 +1,17 @@
 <?php
 
-namespace hstanleycrow\FormValidator\Rules;
+declare(strict_types=1);
 
-use hstanleycrow\FormValidator\Rules\RuleInterface;
+namespace hstanleycrow\EasyPHPFormValidator\Rules;
 
 class IntegerRule implements RuleInterface
 {
-    public function passes($value): bool
+    public function passes(mixed $value, array $data = []): bool
     {
-        return is_int($value);
+        return is_int($value) || (is_string($value) && filter_var($value, FILTER_VALIDATE_INT) !== false);
     }
-    public function message($attribute): string
+
+    public function message(string $attribute): string
     {
         return "$attribute must be an integer.";
     }

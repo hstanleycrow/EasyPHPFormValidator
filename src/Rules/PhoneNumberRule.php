@@ -1,21 +1,23 @@
 <?php
 
-namespace hstanleycrow\FormValidator\Rules;
+declare(strict_types=1);
 
-use hstanleycrow\FormValidator\Rules\RuleInterface;
+namespace hstanleycrow\EasyPHPFormValidator\Rules;
 
 class PhoneNumberRule implements RuleInterface
 {
-    public function passes($value): bool
+    public function passes(mixed $value, array $data = []): bool
     {
-        // Elimina espacios en blanco y guiones para simplificar la validación.
+        if (!is_string($value)) {
+            return false;
+        }
+
         $value = str_replace([' ', '-'], '', $value);
 
-        // Utiliza una expresión regular para validar números de teléfono en un formato común.
-        return preg_match('/^\+?[0-9]{6,15}$/', $value); // === 1;
+        return preg_match('/^\+?[0-9]{6,15}$/', $value) === 1;
     }
 
-    public function message($attribute): string
+    public function message(string $attribute): string
     {
         return "$attribute must be a valid phone number.";
     }

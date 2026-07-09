@@ -1,28 +1,32 @@
 <?php
 
-namespace hstanleycrow\FormValidator\Rules;
+declare(strict_types=1);
 
-use hstanleycrow\FormValidator\Rules\RuleInterface;
+namespace hstanleycrow\EasyPHPFormValidator\Rules;
 
-
-class maxRule implements RuleInterface
+class MaxRule implements RuleInterface
 {
-    protected $max;
+    protected float $max;
 
-    public function __construct($max)
+    public function __construct(string $max)
     {
-        $this->max = $max;
+        $this->max = (float) $max;
     }
-    public function passes($value): bool
+
+    public function passes(mixed $value, array $data = []): bool
     {
-        if (is_string($value)) :
-            return strlen($value) <= $this->max;
-        elseif (is_numeric($value)) :
+        if (is_numeric($value)) {
             return $value <= $this->max;
-        endif;
+        }
+
+        if (is_string($value)) {
+            return strlen($value) <= $this->max;
+        }
+
+        return false;
     }
 
-    public function message($attribute): string
+    public function message(string $attribute): string
     {
         return "$attribute must not exceed $this->max characters or value";
     }
