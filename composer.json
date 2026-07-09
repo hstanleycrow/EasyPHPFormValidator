@@ -1,14 +1,19 @@
 {
-    "name": "hstanleycrow/easyformvalidator",
-    "description": "Free PHP library to validate forms with PHP",
+    "name": "hstanleycrow/easyphpformvalidator",
+    "description": "Lightweight PHP library for validating form input with a fluent, Laravel-like rule syntax.",
+    "type": "library",
     "keywords": [
         "php",
-        "website",
+        "validation",
+        "form-validation",
+        "validator",
         "forms",
-        "validations"
+        "rules",
+        "input-validation"
     ],
     "license": "MIT",
-    "homepage": "https://github.com/hstanleycrow/EasyFormValidator",
+    "homepage": "https://github.com/hstanleycrow/EasyPHPFormValidator",
+    "version": "2.0.0",
     "authors": [
         {
             "name": "Harold Rivas AKA Harold Crow",
@@ -20,10 +25,21 @@
     "require": {
         "php": "^8.2"
     },
+    "require-dev": {
+        "phpunit/phpunit": "^11.0"
+    },
     "autoload": {
         "psr-4": {
-            "hstanleycrow\\FormValidator\\": "src/"
+            "hstanleycrow\\EasyPHPFormValidator\\": "src/"
         }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "hstanleycrow\\EasyPHPFormValidator\\Tests\\": "tests/"
+        }
+    },
+    "scripts": {
+        "test": "phpunit"
     },
     "config": {
         "allow-plugins": {

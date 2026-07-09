@@ -1,27 +1,32 @@
 <?php
 
-namespace hstanleycrow\FormValidator\Rules;
+declare(strict_types=1);
 
-use hstanleycrow\FormValidator\Rules\RuleInterface;
+namespace hstanleycrow\EasyPHPFormValidator\Rules;
 
-class minRule implements RuleInterface
+class MinRule implements RuleInterface
 {
-    protected $min;
+    protected float $min;
 
-    public function __construct($min)
+    public function __construct(string $min)
     {
-        $this->min = $min;
+        $this->min = (float) $min;
     }
-    public function passes($value): bool
+
+    public function passes(mixed $value, array $data = []): bool
     {
-        if (is_string($value)) :
-            return strlen($value) >= $this->min;
-        elseif (is_numeric($value)) :
+        if (is_numeric($value)) {
             return $value >= $this->min;
-        endif;
+        }
+
+        if (is_string($value)) {
+            return strlen($value) >= $this->min;
+        }
+
+        return false;
     }
 
-    public function message($attribute): string
+    public function message(string $attribute): string
     {
         return "$attribute must be at least $this->min characters or value";
     }

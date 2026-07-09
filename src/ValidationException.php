@@ -1,15 +1,20 @@
 <?php
 
-namespace hstanleycrow\FormValidator;
+declare(strict_types=1);
 
-class ValidationException extends \Exception
+namespace hstanleycrow\EasyPHPFormValidator;
+
+use Exception;
+
+class ValidationException extends Exception
 {
     protected array $errors;
+
     public function __construct(
         array $errors,
         string $message = "Validation failed",
         int $code = 0,
-        \Exception $previous = null
+        ?Exception $previous = null
     ) {
         parent::__construct($message, $code, $previous);
         $this->errors = $errors;

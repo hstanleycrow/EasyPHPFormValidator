@@ -1,24 +1,28 @@
 <?php
 
-namespace hstanleycrow\FormValidator\Rules;
+declare(strict_types=1);
 
-use hstanleycrow\FormValidator\Rules\RuleInterface;
+namespace hstanleycrow\EasyPHPFormValidator\Rules;
 
 class DecimalPlacesRule implements RuleInterface
 {
-    protected $decimals;
+    protected int $decimals;
 
-    public function __construct($decimals)
+    public function __construct(string $decimals)
     {
-        $this->decimals = $decimals;
+        $this->decimals = (int) $decimals;
     }
 
-    public function passes($value): bool
+    public function passes(mixed $value, array $data = []): bool
     {
-        return preg_match('/^\d+(\.\d{' . $this->decimals . '})?$/', $value);
+        if (!is_numeric($value)) {
+            return false;
+        }
+
+        return preg_match('/^\d+(\.\d{' . $this->decimals . '})?$/', (string) $value) === 1;
     }
 
-    public function message($attribute): string
+    public function message(string $attribute): string
     {
         return "$attribute must have exactly $this->decimals decimal places.";
     }
