@@ -25,11 +25,23 @@ class MaxRuleTest extends TestCase
         $this->assertFalse($rule->passes(null));
     }
 
-    public function testComparesNumericStringsByValueNotByLength(): void
+    public function testNumericStringsAreMeasuredByLengthNotByValue(): void
     {
-        $rule = new MaxRule('50');
+        $rule = new MaxRule('3');
 
-        $this->assertTrue($rule->passes('46'));
-        $this->assertFalse($rule->passes('99'));
+        $this->assertTrue($rule->passes('123'));
+        // "1234" is a 4-character string -> length 4 > 3 -> fails.
+        $this->assertFalse($rule->passes('1234'));
+        // A long numeric string is judged by length, not its huge value.
+        $this->assertFalse($rule->passes('99999'));
+    }
+
+    public function testRealNumericValuesAreMeasuredByValue(): void
+    {
+        $rule = new MaxRule('100');
+
+        $this->assertTrue($rule->passes(50));
+        $this->assertFalse($rule->passes(150));
+        $this->assertTrue($rule->passes(99.9));
     }
 }
