@@ -23,4 +23,12 @@ class ConfirmedRuleTest extends TestCase
         $this->assertFalse($rule->passes('secret', ['password_confirmation' => 'other']));
         $this->assertFalse($rule->passes('secret', []));
     }
+
+    public function testCanBeInstantiatedWithoutAFieldAndFailsSafely(): void
+    {
+        $rule = new ConfirmedRule();
+
+        $this->assertFalse($rule->passes('secret', ['password_confirmation' => 'secret']));
+        $this->assertSame('password must match password.', $rule->message('password'));
+    }
 }

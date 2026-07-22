@@ -56,6 +56,47 @@ class ValidatorTest extends TestCase
         );
     }
 
+    public function testConfirmedWithoutParameterDefaultsToTheValidatedField(): void
+    {
+        $this->expectNotToPerformAssertions();
+
+        Validator::validate(
+            ['password' => 'secret123', 'password_confirmation' => 'secret123'],
+            ['password' => 'required|confirmed']
+        );
+    }
+
+    public function testConfirmedWithoutParameterFailsWhenConfirmationDiffers(): void
+    {
+        try {
+            Validator::validate(
+                ['password' => 'secret123', 'password_confirmation' => 'other'],
+                ['password' => 'required|confirmed']
+            );
+            $this->fail('Expected ValidationException was not thrown.');
+        } catch (ValidationException $e) {
+            $this->assertArrayHasKey('password', $e->getErrors());
+        }
+    }
+
+    public function testNullableSkipsRemainingRulesWhenValueIsEmpty(): void
+    {
+        $this->expectNotToPerformAssertions();
+
+        Validator::validate(['email' => ''], ['email' => 'nullable|email']);
+        Validator::validate([], ['email' => 'nullable|required|email']);
+    }
+
+    public function testNullableStillValidatesWhenValueIsPresent(): void
+    {
+        try {
+            Validator::validate(['email' => 'not-an-email'], ['email' => 'nullable|email']);
+            $this->fail('Expected ValidationException was not thrown.');
+        } catch (ValidationException $e) {
+            $this->assertArrayHasKey('email', $e->getErrors());
+        }
+    }
+
     public function testExtendRegistersACustomRuleWithoutModifyingTheCore(): void
     {
         Validator::extend('evenNumber', EvenNumberRule::class);

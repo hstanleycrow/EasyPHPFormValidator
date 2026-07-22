@@ -44,18 +44,27 @@ class Validator
 
         foreach ($rules as $field => $ruleSet) :
             $rulesArray = explode('|', $ruleSet);
+            $value = $data[$field] ?? null;
+
+            if (in_array('nullable', $rulesArray, true) && ($value === null || $value === '')) :
+                continue;
+            endif;
+
             foreach ($rulesArray as $rule) :
                 $parts = explode(':', $rule, 2);
                 $ruleName = $parts[0];
                 $parameter = $parts[1] ?? null;
+
+                // `confirmed` without a parameter refers to the field itself: password -> password_confirmation
+                if ($ruleName === 'confirmed' && $parameter === null) :
+                    $parameter = $field;
+                endif;
 
                 if (isset(self::$ruleMap[$ruleName])) :
                     /** @var RuleInterface $ruleInstance */
                     $ruleInstance = ($parameter !== null)
                         ? new self::$ruleMap[$ruleName]($parameter)
                         : new self::$ruleMap[$ruleName];
-
-                    $value = $data[$field] ?? null;
 
                     if (!$ruleInstance->passes($value, $data)) :
                         $errors[$field][] =

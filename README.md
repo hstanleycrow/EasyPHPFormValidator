@@ -73,11 +73,11 @@ Validator::validate($data, $rules, [
 | `email` | Value must be a valid email address. |
 | `url` | Value must be a valid `http`/`https` URL. |
 | `phone` | Value must be a phone number (6 to 15 digits, optional leading `+`). |
-| `confirmed:field` | Value must match `field_confirmation` in the same data array. |
+| `confirmed:field` | Value must match `field_confirmation` in the same data array. The parameter is optional: `confirmed` alone uses the validated field itself (`password` → `password_confirmation`). |
 | `decimal:places` | Value must be numeric with either no decimal part or exactly `places` decimal digits. |
 | `decimalNumber` | Value must be numeric and not a whole number. |
 | `greaterThanZero` | Value must be numeric and greater than zero. |
-| `nullable` | Always passes; marks a field as optional. |
+| `nullable` | Marks a field as optional: if the value is `null` or `''`, the remaining rules for that field are skipped (including `required`). |
 | `date:format` | Value must be a valid date in `format` (default `Y-m-d`). |
 | `after:date` | Value must be a date strictly after `date`. |
 | `afterOrEqual:date` | Value must be a date on or after `date`. |

@@ -108,11 +108,11 @@ try {
 | `email` | — | `FILTER_VALIDATE_EMAIL`. |
 | `url` | — | Only `http`/`https` schemes are accepted. |
 | `phone` | — | 6–15 digits, optional leading `+`, spaces/dashes stripped before checking. |
-| `confirmed:field` | field name | Compares `$value` against `$data[field . '_confirmation']`. |
+| `confirmed:field` | field name, optional | Compares `$value` against `$data[field . '_confirmation']`. Without a parameter it defaults to the validated field itself (`'password' => 'confirmed'` checks `$data['password_confirmation']`). |
 | `decimal:places` | int | Passes with zero decimals OR exactly `places` decimals (not "at most"). |
 | `decimalNumber` | — | Numeric and not a whole number (`12.5` passes, `12` fails). |
 | `greaterThanZero` | — | Numeric and `> 0`. |
-| `nullable` | — | Always passes; use to document that a field is optional. |
+| `nullable` | — | If the value is `null` or `''`, every remaining rule for that field is skipped (including `required`). Otherwise the rest of the chain runs normally. |
 | `date:format` | date format string, default `Y-m-d` | Uses `date_create_from_format`; rejects any string that doesn't round-trip exactly. |
 | `after:date` / `afterOrEqual:date` | date string | Parsed with `DateTime`; a malformed comparison date in `$value` fails cleanly (no exception). |
 | `before:date` / `beforeOrEqual:date` | date string | Same as above. |
@@ -128,7 +128,7 @@ try {
 | Reading errors as `$errors['name']` (a single string) | `getErrors()` always nests messages in an array per field | Iterate `$e->getErrors()[$field]` as an array |
 | Custom message keyed `'name' => '...'` | Message keys must be `'field.ruleName'` | Use `'name.required' => '...'` |
 | Assuming `decimal:2` rejects whole numbers | The decimal part is optional in the regex; `5` passes `decimal:2` | Combine with `decimalNumber` if you need to reject whole numbers |
-| `confirmed:password` with a field literally named `password_confirmation` missing from `$data` | `passes()` compares against `$data['password_confirmation'] ?? null`, so a missing key just fails the rule (no exception) | Make sure the confirmation field is included in the `$data` array passed to `validate()` |
+| `confirmed` (with or without parameter) when `password_confirmation` is missing from `$data` | `passes()` compares against `$data['password_confirmation'] ?? null`, so a missing key just fails the rule (no exception) | Make sure the confirmation field is included in the `$data` array passed to `validate()` |
 | `Validator::extend('x', SomeClass::class)` where `SomeClass` doesn't implement `RuleInterface` | The rule map stores it, but instantiation only fails when that rule name is actually used, and `passes()`/`message()` calls will error at runtime | Always implement `RuleInterface` on custom rule classes |
 | `svphone:cell` (or any value other than `fix`/`mov`) | The rule doesn't validate its own parameter; an unrecognized type always returns `false` | Only pass `fix` or `mov` |
 

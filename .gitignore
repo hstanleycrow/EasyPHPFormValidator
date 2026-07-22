@@ -4,7 +4,7 @@ docs
 composer.lock
 index.php
 /src/helpers.php
-commit-msg.txt
+commit-message.txt
 manual_test.php
 .phpunit.result.cache
 .phpunit.cache

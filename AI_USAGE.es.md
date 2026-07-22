@@ -109,11 +109,11 @@ try {
 | `email` | — | `FILTER_VALIDATE_EMAIL`. |
 | `url` | — | Solo se aceptan esquemas `http`/`https`. |
 | `phone` | — | 6–15 dígitos, `+` inicial opcional, espacios/guiones se eliminan antes de validar. |
-| `confirmed:campo` | nombre de campo | Compara `$value` contra `$data[campo . '_confirmation']`. |
+| `confirmed:campo` | nombre de campo, opcional | Compara `$value` contra `$data[campo . '_confirmation']`. Sin parámetro usa el propio campo validado (`'password' => 'confirmed'` revisa `$data['password_confirmation']`). |
 | `decimal:decimales` | int | Pasa con cero decimales O exactamente `decimales` decimales (no "como máximo"). |
 | `decimalNumber` | — | Numérico y no un número entero (`12.5` pasa, `12` falla). |
 | `greaterThanZero` | — | Numérico y `> 0`. |
-| `nullable` | — | Siempre pasa; úsala para documentar que un campo es opcional. |
+| `nullable` | — | Si el valor es `null` o `''`, se saltan todas las reglas restantes de ese campo (incluida `required`). En caso contrario, el resto de la cadena se evalúa normalmente. |
 | `date:formato` | string de formato de fecha, default `Y-m-d` | Usa `date_create_from_format`; rechaza cualquier string que no coincida exactamente al reconvertir. |
 | `after:fecha` / `afterOrEqual:fecha` | string de fecha | Parseado con `DateTime`; una fecha de comparación mal formada en `$value` falla limpiamente (sin excepción). |
 | `before:fecha` / `beforeOrEqual:fecha` | string de fecha | Igual que arriba. |
@@ -129,7 +129,7 @@ try {
 | Leer errores como `$errors['name']` (un solo string) | `getErrors()` siempre anida los mensajes en un array por campo | Iterar `$e->getErrors()[$field]` como array |
 | Mensaje custom indexado como `'name' => '...'` | Las claves de mensaje deben ser `'campo.nombreDeRegla'` | Usar `'name.required' => '...'` |
 | Asumir que `decimal:2` rechaza números enteros | La parte decimal es opcional en el regex; `5` pasa `decimal:2` | Combinar con `decimalNumber` si necesitas rechazar enteros |
-| `confirmed:password` con un campo literalmente llamado `password_confirmation` faltante en `$data` | `passes()` compara contra `$data['password_confirmation'] ?? null`, así que una clave faltante simplemente hace fallar la regla (sin excepción) | Asegurar que el campo de confirmación esté incluido en el array `$data` pasado a `validate()` |
+| `confirmed` (con o sin parámetro) cuando falta `password_confirmation` en `$data` | `passes()` compara contra `$data['password_confirmation'] ?? null`, así que una clave faltante simplemente hace fallar la regla (sin excepción) | Asegurar que el campo de confirmación esté incluido en el array `$data` pasado a `validate()` |
 | `Validator::extend('x', AlgunaClase::class)` donde `AlgunaClase` no implementa `RuleInterface` | El mapa de reglas la guarda igual, pero la instanciación solo falla cuando esa regla realmente se usa, y las llamadas a `passes()`/`message()` fallarán en tiempo de ejecución | Siempre implementar `RuleInterface` en las clases de regla custom |
 | `svphone:cell` (o cualquier valor distinto de `fix`/`mov`) | La regla no valida su propio parámetro; un tipo no reconocido siempre retorna `false` | Solo pasar `fix` o `mov` |
 
